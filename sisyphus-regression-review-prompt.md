@@ -14,7 +14,7 @@ Record the Girar attempt observed as `TESTED`, its subtasks, and its RPM manifes
 
 Inventory every downloaded task RPM, including source RPMs. For each file record the filename match, any digest published by Girar (algorithm and whether it covers the header or whole file), and the observed result. Record host-to-VM checksum matches as transfer checks. In the report and final answer, give verified/downloaded counts separately for binary and source RPMs and identify any unchecked files.
 
-Resolve the host path used to load this prompt with `readlink -e --`, then use `dirname --` on the resolved file path to determine the report root. If the prompt's source path is unavailable, ask for it before choosing the report location.
+Use the host working directory where this session started as the report root. Record its absolute path with `pwd -P` before changing directories or running commands in the VM.
 
 Use a fresh x86_64 ALT Sisyphus VML VM named `sisyphus-regression/task<TASK_ID>`. Save the report, commands, and logs in `task<TASK_ID>-<package>/` directly under the report root. Use the source package name for a single-source task and `multi-source` for a task with several source packages. If either the VM name or the report path already exists, append the same unused `-run<N>` suffix to both.
 
