@@ -14,7 +14,7 @@ Record the Girar attempt observed as `TESTED`, its subtasks, and its RPM manifes
 
 Inventory every downloaded task RPM, including source RPMs. For each file record the filename match, any digest published by Girar (algorithm and whether it covers the header or whole file), and the observed result. Record host-to-VM checksum matches as transfer checks. In the report and final answer, give verified/downloaded counts separately for binary and source RPMs and identify any unchecked files.
 
-Use a fresh x86_64 ALT Sisyphus VML VM named `sisyphus-regression/task<TASK_ID>`. Save the report, commands, and logs under `~/reports/task<TASK_ID>-<package>/`. Use the source package name for a single-source task and `multi-source` for a task with several source packages. If either the VM name or the report path already exists, append the same unused `-run<N>` suffix to both.
+Use a fresh x86_64 ALT Sisyphus VML VM named `sisyphus-regression/task<TASK_ID>`. Save the report, commands, and logs under `~/sisyphus-regressions/task<TASK_ID>-<package>/`. Use the source package name for a single-source task and `multi-source` for a task with several source packages. If either the VM name or the report path already exists, append the same unused `-run<N>` suffix to both.
 
 Install the baseline from the regular Sisyphus repository before adding any task packages. Keep the baseline RPMs or another reproducible way to rerun the old build. Account for added, removed, renamed, and split packages. Record installed package versions, releases, architectures, and disttags before and after each upgrade experiment.
 
