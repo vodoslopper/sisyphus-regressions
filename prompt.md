@@ -16,7 +16,7 @@ Inventory every downloaded task RPM, including source RPMs. For each file record
 
 Use the host working directory where this session started as the report root. Record its absolute path with `pwd -P` before changing directories or running commands in the VM.
 
-Use a fresh x86_64 ALT Sisyphus VML VM named `sisyphus-regression/task<TASK_ID>`. Save the report, commands, and logs in `task<TASK_ID>-<package>/` directly under the report root. Use the source package name for a single-source task and `multi-source` for a task with several source packages. If either the VM name or the report path already exists, append the same unused `-run<N>` suffix to both.
+Use a fresh x86_64 ALT Sisyphus VML VM named `sisyphus-regression/task<TASK_ID>`. Pass `--image alt-dev` explicitly when creating the VM. Save the report, commands, and logs in `task<TASK_ID>-<package>/` directly under the report root. Use the source package name for a single-source task and `multi-source` for a task with several source packages. If either the VM name or the report path already exists, append the same unused `-run<N>` suffix to both.
 
 Install the baseline from the regular Sisyphus repository before adding any task packages. Keep the baseline RPMs or another reproducible way to rerun the old build. Account for added, removed, renamed, and split packages. Record installed package versions, releases, architectures, and disttags before and after each upgrade experiment.
 
