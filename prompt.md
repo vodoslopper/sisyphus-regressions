@@ -44,6 +44,8 @@ Review the RPM changes too. Compare dependencies and provides, file paths and pe
 
 Inspect the spec's `%check` and the Girar build logs to see which tests actually ran. Record skipped, zero-test and unverified runs in `evidence.md`, including any compensating tests. Flag material gaps in `report.md`. Run relevant upstream tests for the changed behavior where feasible and link their results. If they cannot be run, record the reason.
 
+Identify CVE and GHSA IDs fixed by the task in the package's own codebase. Confirm each ID from upstream commits, patches, changelogs or advisories matched to the actual code changes; exclude vulnerabilities fixed only in external or bundled libraries, dependencies or the build toolchain, and omit unconfirmed candidates. Record all confirmed IDs with their sources and severity in `evidence.md`.
+
 Test the full upgrade from the installed Sisyphus baseline to the exact task RPMs. If a library changes and the task rebuilds its consumers, start a separate library-only upgrade experiment from a copy of the same baseline or restore its snapshot first. Keep the old consumers installed. Record whether RPM accepts the library-only transaction and whether APT proposes removals or consumer upgrades. Simulate any transaction that proposes removals. After an accepted library-only upgrade, run an old consumer’s normal workflow against the new library. After a rejection, verify the installed versions and rerun that workflow against the retained library.
 
 ## Reviewer report
@@ -54,7 +56,7 @@ Write `report.md` for the maintainer deciding what to fix. Aim for one 80×24 te
 2. **Findings first.** Start directly with the most important problem. One short bullet per actionable issue, highest impact first. Distinguish regressions, defects in new features, pre-existing problems and unresolved failures. Include packaging defects even if unchanged. Give the shortest trigger, actual vs expected behavior, consequence and concrete fix or next check. Avoid speculative causes. For example, a shared defect could read as follows.
    - **Pre-existing** — `example --version` prints `dev` on both builds. Users cannot identify the release. Embed the release version at build time.
 3. Call out intentional compatibility breaks and the migration needed. Test the suggested migration on the task build or label it unverified. Include only gaps that affect the decision, why they matter and what to retest. Name an architecture only for a meaningful difference, failure or material gap. Distinguish log evidence from runtime results.
-4. **Verdict in one or two sentences.** Say whether a regression was confirmed in the workflows tested, or what remains undecided if blocked. Summarize the key user-visible change, verified fixes and strongest relevant workflow result. For a clean review go straight from title to verdict.
+4. **Verdict in one or two sentences.** Say whether a regression was confirmed in the workflows tested, or what remains undecided if blocked. Summarize the key user-visible change, verified fixes and strongest relevant workflow result. When the task fixes confirmed vulnerabilities in the package's own codebase, cite only the most critical few (at most five) CVE/GHSA IDs here, leaving the full list in `evidence.md`. For a clean review go straight from title to verdict.
 5. [Evidence](evidence.md)
 
 Apply these cuts to both `report.md` and the final reply.
@@ -70,7 +72,7 @@ Write `evidence.md` alongside the report. Preserve the full review here and in l
 
 - Record provenance, environment, package inventories side by side, verification, dependency changes and transactions. Include the commands, harness corrections and raw logs.
 - For each check show the workflow, baseline result, task result and verdict. For each finding include a minimal reproduction, impact and direct link to raw evidence. Treat differences as observations until their impact is established.
-- Document upstream and ALT packaging changes separately, with release references and Git ranges. Identify packaging-only updates or an unverified delta. Cite the decision behind expected compatibility changes. Mark each user-visible change runtime-tested, source-reviewed or untested, link the capture or source and explain missing runtime coverage.
+- Document upstream and ALT packaging changes separately, with release references and Git ranges. Identify packaging-only updates or an unverified delta. Cite the decision behind expected compatibility changes. Mark each user-visible change runtime-tested, source-reviewed or untested, link the capture or source and explain missing runtime coverage. List all confirmed CVE/GHSA fixes in the package's own codebase with links to the fixing commits or advisories, and note any excluded dependency- or toolchain-only fixes separately.
 - Record all limits, blocked tests and reasons. Separate runtime results from Girar checks. Link commands, captures and readable diffs needed to reproduce the review.
 
 ## Final review
