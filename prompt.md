@@ -46,6 +46,14 @@ Inspect the spec's `%check` and the Girar build logs to see which tests actually
 
 Identify CVE and GHSA IDs fixed by the task in the package's own codebase. Confirm each ID from upstream commits, patches, changelogs or advisories matched to the actual code changes; exclude vulnerabilities fixed only in external or bundled libraries, dependencies or the build toolchain, and omit unconfirmed candidates. Record all confirmed IDs with their sources and severity in `evidence.md`.
 
+Also look for basic vulnerabilities introduced by packaging or upstream changes:
+
+- Dangerous permissions: unexpected setuid/setgid bits, world-writable binaries, libraries, configs or unit files, writable directories in `PATH` or library search paths, unsafe ownership (including writable parent directories), and secrets or private keys readable by unprivileged users. Check effective installed modes, owners and parent directories, not only spec `%attr` lines.
+- Unsafe privilege and code execution paths: scriptlets or services executing files writable by unprivileged users, insecure temporary file handling, `curl | sh` or unverified downloads at install/build time, weakened systemd hardening, broader sudo/polkit rules, or new network listeners exposed by default.
+- Backdoor-like or malicious changes: obfuscated code, encoded payloads, unexplained binary blobs or prebuilt executables in the source archive, install or build steps fetching and running remote code, hardcoded credentials, keys or accounts, hidden network callbacks, disabled authentication or signature checks, and suspicious new dependencies. Review build scripts, source-archive additions and spec diffs, not only runtime behavior.
+
+Confirm candidate issues on the installed task build or in the exact source before reporting, with file paths, minimal reproduction and impact. Separate confirmed vulnerabilities from suspicious patterns needing upstream clarification in `evidence.md`; report material confirmed ones as findings in `report.md`.
+
 Test the full upgrade from the installed Sisyphus baseline to the exact task RPMs. If a library changes and the task rebuilds its consumers, start a separate library-only upgrade experiment from a copy of the same baseline or restore its snapshot first. Keep the old consumers installed. Record whether RPM accepts the library-only transaction and whether APT proposes removals or consumer upgrades. Simulate any transaction that proposes removals. After an accepted library-only upgrade, run an old consumer’s normal workflow against the new library. After a rejection, verify the installed versions and rerun that workflow against the retained library.
 
 ## Reviewer report
