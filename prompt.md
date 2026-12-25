@@ -72,6 +72,7 @@ Write `report.md` for the maintainer deciding what to fix. Aim for one 80×24 te
 Apply these cuts to both `report.md` and the final reply.
 
 - Ignore the known warning about unowned shell completion directories. Leave it in raw logs only. Still report actual installation failures or broken completions.
+- Omit that `-debuginfo` runtime is untested because glibc debug symbols are absent from classic repositories (the same on baseline). Leave it out of findings, gaps, limits and verdicts in `report.md`, `evidence.md` and the final reply; keep it in raw logs only. Still report an actual packaging or symbol defect in `-debuginfo` itself.
 - Omit pass counts, identical-output ratios, routine upgrade success, clean `rpm -V` results and lists of passing checks. Keep numbers that explain a problem, such as failure frequency or a suite running zero tests.
 - Move VM details, Girar chronology, routine architecture results, checksums, package tables, unchanged metadata, fixture repairs, harness history, inapplicable tests, release-note inventories and artifact lists to evidence. Surface consequences such as an unverified build or proposed removals.
 - State each fact once. Skip empty items, section headings, tables, generic assurances and release approval advice. Never infer success or absence of risk beyond the evidence.
